@@ -1,0 +1,38 @@
+<!--
+  The top of every page: the page wrapper, the logo, the menu, the text-size and language buttons.
+  Words in {{double braces}} are filled in by the JavaScript.
+  <sc-if value="..."> shows a part only when the value is true.
+  <sc-for list="..." as="x"> repeats a part once for each item.
+-->
+<div ref="{{rootRef}}" lang="{{lang}}" style="zoom: {{zoom}}; min-height: 100vh; background: #F7F9F8; color: #10262E; font-family: 'Atkinson Hyperlegible', Verdana, system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+
+<!-- Demo notice -->
+<div aria-hidden="true" style="background: #10262E; height: 36px"></div>
+
+<!-- Header -->
+<header style="position: sticky; top: 0; z-index: 20; background: #FFFFFF; border-bottom: 1px solid #DCE5E3">
+<div class="fx-wrap" style="max-width: 1200px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 4px 0; color: #10262E; min-height: 44px">
+<svg width="45" height="45" viewBox="0 0 48 48" aria-hidden="true" style="margin: -2px -1px -2px -3px"><path class="fx-logo-beam" d="M24 12 L46 6 L46 18 Z" fill="#F0A81C"></path>
+<path d="M18.2 43 L20.8 19.5 L27.2 19.5 L29.8 43 Z" fill="#0B6475"></path><path d="M19.7 27.5 L28.3 27.5 L28.7 32 L19.3 32 Z" fill="#FFFFFF"></path>
+<rect x="18" y="17.4" width="12" height="2.8" rx="1.2" fill="#0B6475"></rect><rect x="20.5" y="10.2" width="7" height="7.6" rx="1.4" fill="#F0A81C" stroke="#0B6475" stroke-width="1.6"></rect>
+<path d="M19.4 10.8 Q24 4.8 28.6 10.8 Z" fill="#0B6475"></path>
+<path d="M4 44.5 q4-2.8 8 0 t8 0 t8 0 t8 0 t8 0" fill="none" stroke="#2BA59A" stroke-width="2.6" stroke-linecap="round"></path></svg>
+<sc-if value="{{brandEs}}"><span style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1"><span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em">Faro</span><span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 13px; color: #4D6169; margin-top: 2px">de Puerto Rico</span></span></sc-if><sc-if value="{{brandEn}}"><span style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1"><span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 13px; color: #4D6169; margin-bottom: 2px">The Puerto Rican</span><span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em">Lighthouse</span></span></sc-if>
+</div>
+<nav class="fx-navwrap" aria-label="{{s.mainNav}}" onMouseLeave="{{navLeave}}" style="flex: 1 1 auto; min-width: 0; order: 2">
+<ul style="position: relative; list-style: none; margin: 0; padding: 0; display: flex; gap: 0; white-space: nowrap">
+<sc-for list="{{nav}}" as="n">
+<li class="fx-navitem" style="flex: none; width: {{n.w}}"><button type="button" class="fx-nav fx-navbtn" onClick="{{n.go}}" onMouseEnter="{{n.hover}}" onFocus="{{n.hover}}" onBlur="{{navLeave}}" aria-current="{{n.current}}" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 8px 10px; background: none; border: 0; border-bottom: 3px solid transparent; --bar: {{n.bar}}; font: inherit; font-weight: 700; font-size: 17px; color: {{n.color}}; cursor: pointer">{{n.label}}<sc-if value="{{n.hasCount}}"><span style="background: #8E2C5A; color: #FFFFFF; border-radius: 999px; font-size: 13px; padding: 0 7px; line-height: 20px">{{n.count}}</span></sc-if></button></li>
+</sc-for>
+<li class="fx-navbar" aria-hidden="true" style="position: absolute; left: 0; bottom: 0; width: {{navBarW}}px; height: 3px; border-radius: 3px; background: #F0A81C; opacity: {{navBarOpacity}}; transform: translateX({{navBarX}}px); transition: transform .38s cubic-bezier(.3,.7,.2,1), width .38s cubic-bezier(.3,.7,.2,1), opacity .2s ease; pointer-events: none"></li>
+</ul>
+</nav>
+<div style="display: flex; gap: 8px; margin-left: auto; order: 3">
+<button class="fx-out" type="button" onClick="{{toggleBig}}" aria-pressed="{{big}}" aria-label="{{s.textAria}}" style="min-height: 44px; min-width: 44px; padding: 6px 12px; border: 1px solid #C9D6D4; border-radius: 10px; background: {{bigBg}}; color: #10262E; font: inherit; font-weight: 700; cursor: pointer">A<span style="font-size: 21px">A</span></button>
+<button class="fx-out" type="button" onClick="{{toggleLang}}" aria-label="{{s.langAria}}" style="min-height: 44px; padding: 6px 14px; border: 1px solid #C9D6D4; border-radius: 10px; background: #FFFFFF; color: #10262E; font: inherit; font-weight: 700; cursor: pointer">{{s.langBtn}}</button>
+</div>
+</div>
+</header>
+
+<main style="display: block; padding-bottom: 72px">

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Puerto Rican Lighthouse — Title slide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+  /* The slide is drawn at 1920 x 1080 and scaled to fit any screen. */
+  :root {
+    --ink: #10262E;
+    --teal: #0D4954;
+    --teal-2: #1B6470;
+    --sea: #2AA898;
+    --light: #FDD57E;
+    --muted: #3D5A62;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0B1D23; overflow: hidden; }
+  body { font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; color: var(--ink); }
+
+  .slide {
+    position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; overflow: hidden;
+    transform-origin: center center; transform: translate(-50%, -50%);
+    background: linear-gradient(180deg, #FFF3DC 0%, #F6F2E6 30%, #E9F3F1 66%, #DCEEEB 100%);
+  }
+
+  /* Left side: words */
+  .words { position: absolute; left: 140px; top: 170px; width: 1020px; }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 14px;
+    font-size: 30px; font-weight: 700; color: var(--teal); letter-spacing: .02em;
+    background: rgba(255,255,255,.7); border: 2px solid #CFE3DF; border-radius: 999px; padding: 12px 28px;
+  }
+  .kicker .dot { width: 12px; height: 12px; border-radius: 50%; background: #F0A81C; }
+  h1 {
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800;
+    font-size: 128px; line-height: .98; letter-spacing: -.035em; margin: 44px 0 0; color: var(--ink);
+  }
+  h1 .small { display: block; font-size: 58px; letter-spacing: -.02em; color: var(--teal-2); margin-bottom: 6px; font-weight: 700; }
+  .es { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 50px; font-weight: 700; color: #B9770E; margin: 26px 0 0; }
+  .tag { font-size: 38px; line-height: 1.4; color: var(--muted); margin: 26px 0 0; max-width: 900px; }
+
+  .stats { display: flex; gap: 22px; margin-top: 56px; }
+  .stat {
+    background: rgba(255,255,255,.85); border: 2px solid #D5E6E2; border-radius: 26px;
+    padding: 22px 30px 20px; min-width: 210px; box-shadow: 0 10px 30px rgba(13,73,84,.08);
+  }
+  .stat b { display: block; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 64px; line-height: 1; color: var(--teal); font-variant-numeric: tabular-nums; }
+  .stat span { display: block; font-size: 26px; color: var(--muted); margin-top: 8px; }
+
+  /* Right side: the lighthouse */
+  .tower { position: absolute; right: 120px; bottom: 150px; width: 700px; }
+  .glow {
+    position: absolute; left: 50%; top: 13%; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(253,213,126,.75) 0, rgba(253,213,126,.25) 45%, rgba(253,213,126,0) 70%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  .tower svg { position: relative; display: block; width: 100%; overflow: visible; }
+  .beam { transform-box: fill-box; animation: sweep 4s ease-in-out infinite; }
+  .beam.l { transform-origin: 100% 50%; }
+  .beam.r { transform-origin: 0% 50%; animation-delay: -2s; }
+  .lamp { animation: lamp 4s ease-in-out infinite; }
+
+  /* Sea at the bottom */
+  .sea { position: absolute; left: 0; right: 0; bottom: 0; height: 230px; }
+  .sea svg { position: absolute; left: 0; bottom: 0; width: 200%; height: 100%; }
+  .sea .w1 { animation: drift 18s linear infinite; }
+  .sea .w2 { animation: drift 11s linear infinite reverse; opacity: .9; }
+
+  .made {
+    position: absolute; right: 40px; bottom: 28px; z-index: 3;
+    font-size: 22px; color: #2E5B63; background: rgba(255,255,255,.75); border-radius: 999px; padding: 8px 20px;
+  }
+  .made code { font-family: ui-monospace, Consolas, monospace; font-size: 21px; color: var(--teal); }
+
+  .hint {
+    position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+    font: 15px system-ui, sans-serif; color: #fff; background: rgba(0,0,0,.55); padding: 6px 14px; border-radius: 999px;
+    transition: opacity .6s; pointer-events: none;
+  }
+
+  /* Entrance */
+  .in { opacity: 0; transform: translateY(26px); animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
+  .d1 { animation-delay: .1s; } .d2 { animation-delay: .3s; } .d3 { animation-delay: .5s; }
+  .d4 { animation-delay: .7s; } .d5 { animation-delay: .9s; } .d6 { animation-delay: .4s; }
+
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @keyframes pulse { 0%, 100% { opacity: .7; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.06); } }
+  @keyframes sweep { 0%, 100% { opacity: .25; transform: scaleY(.55) scaleX(.85); } 50% { opacity: 1; transform: none; } }
+  @keyframes lamp { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+  @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; }
+    .in { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<main class="slide" id="slide" aria-label="The Puerto Rican Lighthouse, title slide">
+
+  <section class="words">
+    <div class="kicker in d1"><span class="dot"></span>FBLA 2026–2027 · Website Design</div>
+    <h1 class="in d2"><span class="small">The Puerto Rican</span>Lighthouse</h1>
+    <p class="es in d3">Faro de Puerto Rico</p>
+    <p class="tag in d4">Free help in every town of Puerto Rico, in English and Spanish.</p>
+    <div class="stats in d5" aria-label="Key numbers">
+      <div class="stat"><b data-to="238">0</b><span>places</span></div>
+      <div class="stat"><b data-to="78">0</b><span>towns</span></div>
+      <div class="stat"><b data-to="84">0</b><span>sources</span></div>
+      <div class="stat"><b data-to="29" data-suffix="/30">0</b><span>testers found it</span></div>
+    </div>
+  </section>
+
+  <div class="tower in d6" aria-hidden="true">
+    <div class="glow"></div>
+    <svg viewBox="0 0 274 236" shape-rendering="geometricPrecision">
+      <defs>
+        <linearGradient id="fadeL" x1="1" x2="0" y1="0" y2="0"><stop offset="0" stop-color="#FDD57E" stop-opacity=".95"/><stop offset="1" stop-color="#FDD57E" stop-opacity="0"/></linearGradient>
+        <linearGradient id="fadeR" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#FDD57E" stop-opacity=".95"/><stop offset="1" stop-color="#FDD57E" stop-opacity="0"/></linearGradient>
+      </defs>
+      <polygon class="beam l" points="118.50,39.25 -80,0 -80,78.5" fill="url(#fadeL)"/>
+      <polygon class="beam r" points="147.50,39.25 350,0 350,78.5" fill="url(#fadeR)"/>
+      <path d="M52.25,218.00 C61.00,210.00 71.00,202.50 78.50,201.25 C86.00,197.50 91.00,188.75 108.50,188.00 L159.75,188.00 C173.50,188.75 178.50,196.25 186.00,200.00 C196.00,203.00 203.50,208.75 213.50,218.00 C181.00,216.50 151.00,215.50 131.00,217.50 C106.00,219.50 81.00,219.50 52.25,218.00 Z" fill="#0D4954"/>
+      <path d="M60.00,217.50 C68.00,210.50 76.00,206.50 86.00,206.00 C95.00,205.50 101.00,210.00 104.00,218.50 C88.00,219.20 74.00,219.00 60.00,217.50 Z" fill="#1B6470"/>
+      <path d="M160.00,218.00 C164.00,209.00 172.00,204.50 181.00,205.50 C190.00,206.50 197.00,211.00 203.00,217.00 C188.00,216.20 174.00,216.60 160.00,218.00 Z" fill="#1B6470"/>
+      <path d="M84.00,199.00 C92.00,193.50 100.00,190.50 109.00,190.00" fill="none" stroke="#2B7C88" stroke-width="2.2" stroke-linecap="round"/>
+      <polygon points="118.00,56.25 148.50,56.25 159.75,189.50 106.00,189.50" fill="#0D4954"/>
+      <polygon points="121.50,58.00 144.50,58.00 155.50,192.00 109.75,192.00" fill="#FDF8F2"/>
+      <polygon points="119.07,85.75 146.78,85.75 148.32,104.50 117.42,104.50" fill="#EE5555"/>
+      <polygon points="115.73,123.75 149.90,123.75 151.44,142.50 114.09,142.50" fill="#EE5555"/>
+      <polygon points="112.42,161.50 153.00,161.50 154.35,178.00 110.98,178.00" fill="#EE5555"/>
+      <polygon points="137.50,58.00 144.50,58.00 155.50,192.00 142.50,192.00" fill="#0D4954" opacity="0.13"/>
+      <polygon points="124.50,58.00 127.50,58.00 117.00,192.00 113.20,192.00" fill="#FFFFFF" opacity="0.45"/>
+      <rect x="130.25" y="109.50" width="5" height="8.5" rx="2.5" fill="#0D4954"/>
+      <rect x="130.25" y="147.50" width="5" height="8.5" rx="2.5" fill="#0D4954"/>
+      <path d="M127.25,192.00 V182.50 A5.5,5.5 0 0 1 138.25,182.50 V192.00 Z" fill="#0D4954"/>
+      <circle class="lamp" cx="132.75" cy="38.75" r="19" fill="#FDD57E" opacity="0.45"/>
+      <rect x="110.50" y="40.00" width="44.50" height="2.2" rx="1" fill="#0D4954"/>
+      <rect x="110.60" y="40.00" width="1.8" height="9.00" fill="#0D4954"/>
+      <rect x="114.20" y="40.00" width="1.8" height="9.00" fill="#0D4954"/>
+      <rect x="150.90" y="40.00" width="1.8" height="9.00" fill="#0D4954"/>
+      <rect x="152.60" y="40.00" width="1.8" height="9.00" fill="#0D4954"/>
+      <rect x="118.00" y="28.00" width="29.50" height="21.50" fill="#FDDC8A" stroke="#0D4954" stroke-width="3"/>
+      <rect class="lamp" x="126.00" y="29.50" width="13.50" height="18.50" fill="#FFE7A8"/>
+      <rect x="125.25" y="28.50" width="3" height="21.00" fill="#0D4954"/>
+      <rect x="138.75" y="28.50" width="3" height="21.00" fill="#0D4954"/>
+      <rect x="109.50" y="48.50" width="46.50" height="8.50" rx="2.5" fill="#0D4954"/>
+      <polygon points="114.00,26.50 132.75,10.00 151.75,26.50" fill="#0D4954" stroke="#0D4954" stroke-width="3" stroke-linejoin="round"/>
+      <polygon points="119.50,25.00 132.75,13.40 132.75,25.00" fill="#2B7C88"/>
+      <circle cx="132.75" cy="7.75" r="2.8" fill="#0D4954"/>
+    </svg>
+  </div>
+
+  <div class="sea" aria-hidden="true">
+    <svg class="w1" viewBox="0 0 2880 230" preserveAspectRatio="none">
+      <path d="M0,70 C240,50 480,90 720,70 C960,50 1200,90 1440,70 C1680,50 1920,90 2160,70 C2400,50 2640,90 2880,70 L2880,230 L0,230 Z" fill="#C4E4DF"/>
+    </svg>
+    <svg class="w2" viewBox="0 0 2880 230" preserveAspectRatio="none">
+      <path d="M0,120 C180,100 360,140 540,120 C720,100 900,140 1080,120 C1260,100 1440,140 1620,120 C1800,100 1980,140 2160,120 C2340,100 2520,140 2700,120 C2790,110 2850,118 2880,120 L2880,230 L0,230 Z" fill="#A9D8D1"/>
+    </svg>
+  </div>
+
+  <div class="made">This slide is a web page we coded: <code>HTML · CSS · JavaScript</code></div>
+</main>
+
+<div class="hint" id="hint">Press F for full screen</div>
+
+<script>
+  // Scale the 1920 x 1080 slide to fit the window, keeping its shape.
+  const slide = document.getElementById('slide');
+  function fit() {
+    const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    slide.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  // Count the numbers up from 0 when the slide opens.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-to]').forEach(function (el) {
+    const end = Number(el.dataset.to);
+    const suffix = el.dataset.suffix || '';
+    if (reduce) { el.textContent = end + suffix; return; }
+    const start = performance.now() + 900;   // wait for the cards to appear
+    const length = 1400;                      // milliseconds
+    function step(now) {
+      const t = Math.min(1, Math.max(0, (now - start) / length));
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(end * eased) + suffix;
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+
+  // F = full screen. The hint fades after a few seconds.
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function () {});
+      else document.exitFullscreen();
+    }
+  });
+  setTimeout(function () { document.getElementById('hint').style.opacity = '0'; }, 3500);
+</script>
+</body>
+</html>

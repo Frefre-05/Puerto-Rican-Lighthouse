@@ -1,0 +1,20 @@
+<!--
+  The bottom of every page: help phone lines, footer links and the pop-up message.
+  Words in {{double braces}} are filled in by the JavaScript.
+  <sc-if value="..."> shows a part only when the value is true.
+  <sc-for list="..." as="x"> repeats a part once for each item.
+-->
+</main>
+
+<footer style="background: #10262E; color: #D3E1DF; padding: 36px 24px 44px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between">
+<div style="flex: 1 1 360px; max-width: 560px"><p style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 24px; color: #FFFFFF">{{s.brandName}}</p><p style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 15px"><span style="color: #B9CBC8">{{s.helpLines}}</span><span style="padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: #FFFFFF; font-variant-numeric: tabular-nums"><strong style="color: #F0A81C">911</strong> {{s.emergencyShort}}</span><span style="padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: #FFFFFF; font-variant-numeric: tabular-nums"><strong style="color: #F0A81C">988</strong> {{s.crisisShort}}</span></p><p style="margin: 8px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 15px"><span style="padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: #FFFFFF; font-variant-numeric: tabular-nums"><strong style="color: #F0A81C">1-800-222-1222</strong> {{s.poisonShort}}</span></p></div>
+<nav aria-label="{{s.footerNav}}" style="flex: 0 1 auto"><ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 2px"><sc-for list="{{footerLinks}}" as="fl"><li><button class="fx-link-dark" type="button" onClick="{{fl.go}}" style="min-height: 44px; background: none; border: 0; padding: 4px 0; font: inherit; font-weight: 700; color: #FFFFFF; text-decoration: none; cursor: pointer">{{fl.label}}</button></li></sc-for></ul></nav>
+</div>
+</footer>
+
+<div role="status" aria-live="polite" style="position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 50; max-width: calc(100% - 32px); pointer-events: none">
+<sc-if value="{{hasToast}}"><p style="margin: 0; background: #10262E; color: #FFFFFF; padding: 12px 18px; border-radius: 14px; font-weight: 700; box-shadow: 0 10px 30px rgba(16, 38, 46, 0.25)">{{toast}}</p></sc-if>
+</div>
+
+</div>

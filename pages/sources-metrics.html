@@ -1,0 +1,71 @@
+<!--
+  Sources & metrics: the 84 sources and how we measure success.
+  Words in {{double braces}} are filled in by the JavaScript.
+  <sc-if value="..."> shows a part only when the value is true.
+  <sc-for list="..." as="x"> repeats a part once for each item.
+-->
+<sc-if value="{{isAbout}}">
+<div class="fx-page fx-wrap" style="max-width: 900px; margin: 0 auto; padding: 40px 24px 0">
+<h1 style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: clamp(32px, 4vw, 44px); letter-spacing: -0.03em; margin: 0 0 24px">{{s.aboutTitle}}</h1>
+<div role="tablist" aria-label="{{s.aboutTitle}}" style="display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid #DCE5E3; margin-bottom: 24px">
+<sc-for list="{{aboutTabs}}" as="tab">
+<button class="fx-link" type="button" role="tab" aria-selected="{{tab.on}}" onClick="{{tab.pick}}" style="min-height: 44px; padding: 8px 14px; background: none; border: 0; border-bottom: 3px solid {{tab.bar}}; margin-bottom: -1px; font: inherit; font-weight: 700; color: {{tab.color}}; cursor: pointer">{{tab.label}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{tabSources}}">
+<section role="tabpanel" aria-label="{{s.tSources}}">
+<p style="margin: 0 0 14px; color: #4D6169">{{s.srcShort}}</p>
+<ol style="list-style: none; margin: 0; padding: 0; background: #FFFFFF; border: 1px solid #DCE5E3; border-radius: 14px">
+<sc-for list="{{sourcesShown}}" as="sr"><li class="fx-row" style="display: flex; gap: 12px 18px; align-items: center; padding: 16px 20px; border-top: {{sr.border}}"><span aria-hidden="true" style="flex: none; width: 40px; text-align: center; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 20px; color: #4D6169">{{sr.n}}</span><span style="flex: 1; min-width: 0"><a class="fx-link" href="{{sr.url}}" target="_blank" rel="noopener" style="color: #10262E; font-weight: 700; font-size: 17px; text-decoration: none">{{sr.title}}</a><span style="display: block; margin-top: 2px; font-size: 15px; color: #4D6169">{{sr.pub}}</span></span></li></sc-for>
+</ol>
+<sc-if value="{{srcMore}}"><button class="fx-out" type="button" onClick="{{srcToggle}}" style="margin-top: 14px; min-height: 48px; padding: 10px 18px; border-radius: 10px; border: 1px solid #C9D6D4; background: #FFFFFF; color: #10262E; font: inherit; font-weight: 700; cursor: pointer">{{srcBtn}}</button></sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{tabMetrics}}">
+<section role="tabpanel" aria-label="{{s.tMetrics}}">
+<h2 style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 24px; margin: 0 0 4px">{{s.goalsTitle}}</h2>
+<p style="margin: 0 0 14px; color: #4D6169">{{s.goalsLead}}</p>
+<ul style="list-style: none; margin: 0; padding: 0; background: #FFFFFF; border: 1px solid #DCE5E3; border-radius: 14px">
+<sc-for list="{{goals}}" as="g"><li class="fx-row" style="display: flex; gap: 12px 18px; align-items: center; padding: 16px 20px; border-top: {{g.border}}"><span style="flex: none; width: 108px; white-space: nowrap; text-align: center; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.1; color: #0B6475">{{g.big}}</span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 700; font-size: 17px">{{g.title}}</span><span style="display: block; margin-top: 2px; font-size: 15px; color: #4D6169"><span style="color: #0B6475; font-weight: 700">{{g.term}}</span> · {{g.how}}</span></span></li></sc-for>
+</ul>
+<h2 style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 24px; margin: 34px 0 4px">{{s.checkedTitle}}</h2>
+<p style="margin: 0 0 14px; color: #4D6169">{{s.checkedLead}}</p>
+<ul style="list-style: none; margin: 0; padding: 0; background: #FFFFFF; border: 1px solid #DCE5E3; border-radius: 14px">
+<sc-for list="{{checks}}" as="c"><li class="fx-row" style="display: flex; gap: 12px 18px; align-items: center; padding: 16px 20px; border-top: {{c.border}}"><span style="flex: none; width: 108px; white-space: nowrap; text-align: center; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.1; color: #0B6475; color: #1B6B3F">{{c.big}}</span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 700; font-size: 17px">{{c.title}}</span><span style="display: block; margin-top: 2px; font-size: 15px; color: #4D6169">{{c.how}}</span></span></li></sc-for>
+</ul>
+</section>
+</sc-if>
+<sc-if value="{{tabSuggest}}">
+<section role="tabpanel" aria-label="{{s.tSuggest}}">
+<p style="margin: 0 0 18px; max-width: 68ch; color: #4D6169">{{s.suggestLead}}</p>
+<sc-if value="{{sg.hasErrors}}"><div role="alert" style="border: 2px solid #A33A22; border-radius: 14px; padding: 14px 18px; margin-bottom: 16px; background: #FFFFFF"><p style="margin: 0 0 6px; font-weight: 700; color: #A33A22">{{sg.errTitle}}</p><ul style="margin: 0; padding-left: 20px"><sc-for list="{{sg.errors}}" as="er"><li>{{er.text}}</li></sc-for></ul></div></sc-if>
+<sc-if value="{{sg.sent}}"><p role="status" style="margin: 0 0 16px; padding: 14px 18px; border-radius: 14px; background: #EEF7F1; border: 1px solid #1B6B3F; color: #10262E; font-weight: 700">{{s.sThanks}}</p></sc-if>
+<form onSubmit="{{sg.submit}}" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px 20px; background: #FFFFFF; border: 1px solid #DCE5E3; border-radius: 14px; padding: 24px">
+<div style="display: grid; gap: 6px; align-content: start"><label for="sg-org" style="font-weight: 700">{{s.sOrg}}</label><input id="sg-org" type="text" autocomplete="organization" value="{{sg.org}}" onChange="{{sg.onOrg}}" aria-invalid="{{sg.orgBad}}" style="border: {{sg.orgBorder}}; min-height: 48px; padding: 10px 12px; border-radius: 10px; font: inherit; color: #10262E; background: #FFFFFF; width: 100%; box-sizing: border-box"></div>
+<div style="display: grid; gap: 6px; align-content: start"><label for="sg-town" style="font-weight: 700">{{s.sTown}}</label><select id="sg-town" value="{{sg.town}}" onChange="{{sg.onTown}}" aria-invalid="{{sg.townBad}}" style="border: {{sg.townBorder}}; min-height: 48px; padding: 10px 12px; border-radius: 10px; font: inherit; color: #10262E; background: #FFFFFF; width: 100%; box-sizing: border-box"><option value="">{{s.choose}}</option><sc-for list="{{sg.towns}}" as="to"><option value="{{to.id}}" selected="{{to.sel}}">{{to.name}}</option></sc-for></select></div>
+<div style="display: grid; gap: 6px; grid-column: 1 / -1"><label for="sg-desc" style="font-weight: 700">{{s.sDesc}}</label><span id="sg-desc-hint" style="color: #4D6169; font-size: 15px">{{s.sDescHint}}</span><textarea id="sg-desc" rows="3" aria-describedby="sg-desc-hint" value="{{sg.desc}}" onChange="{{sg.onDesc}}" aria-invalid="{{sg.descBad}}" style="border: {{sg.descBorder}}; min-height: 48px; padding: 10px 12px; border-radius: 10px; font: inherit; color: #10262E; background: #FFFFFF; width: 100%; box-sizing: border-box; resize: vertical"></textarea></div>
+<div style="display: grid; gap: 6px; align-content: start"><label for="sg-contact" style="font-weight: 700">{{s.sContact}}</label><input id="sg-contact" type="text" value="{{sg.contact}}" onChange="{{sg.onContact}}" style="border: 1px solid #8FA5A2; min-height: 48px; padding: 10px 12px; border-radius: 10px; font: inherit; color: #10262E; background: #FFFFFF; width: 100%; box-sizing: border-box"></div>
+<div style="display: grid; gap: 6px; align-content: start"><label for="sg-email" style="font-weight: 700">{{s.sEmail}}</label><input id="sg-email" type="email" autocomplete="email" value="{{sg.email}}" onChange="{{sg.onEmail}}" style="border: 1px solid #8FA5A2; min-height: 48px; padding: 10px 12px; border-radius: 10px; font: inherit; color: #10262E; background: #FFFFFF; width: 100%; box-sizing: border-box"></div>
+<div style="grid-column: 1 / -1"><button class="fx-pri" type="submit" style="min-height: 48px; padding: 10px 22px; border: 0; border-radius: 10px; background: #0B6475; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">{{s.sSubmit}}</button></div>
+</form>
+
+<h3 style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 22px; margin: 36px 0 4px">{{s.inboxTitle}}</h3>
+<p style="margin: 0 0 14px; color: #4D6169">{{s.inboxNote}}</p>
+<sc-if value="{{inboxEmpty}}"><p style="margin: 0; padding: 18px 20px; background: #FFFFFF; border: 1px dashed #C9D6D4; border-radius: 14px; color: #4D6169">{{s.inboxEmpty}}</p></sc-if>
+<sc-if value="{{inboxHas}}">
+<ul style="list-style: none; margin: 0; padding: 0; background: #FFFFFF; border: 1px solid #DCE5E3; border-radius: 14px">
+<sc-for list="{{inbox}}" as="ib"><li style="padding: 16px 20px; border-top: {{ib.border}}">
+<p style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px"><strong>{{ib.org}}</strong><span style="color: #4D6169">· {{ib.town}}</span><sc-if value="{{ib.isNew}}"><span style="padding: 2px 10px; border-radius: 999px; background: #FDF1D8; color: #7A4E06; font-size: 14px; font-weight: 700">{{s.inboxNew}}</span></sc-if><span style="margin-left: auto; color: #4D6169; font-size: 15px">{{ib.when}}</span></p>
+<p style="margin: 4px 0 0">{{ib.desc}}</p>
+<sc-if value="{{ib.hasContact}}"><p style="margin: 4px 0 0; color: #4D6169; font-size: 15px">{{ib.contact}}</p></sc-if>
+<sc-if value="{{ib.hasEmail}}"><p style="margin: 4px 0 0; color: #4D6169; font-size: 15px">{{s.sFrom}}: {{ib.email}}</p></sc-if>
+</li></sc-for>
+</ul>
+</sc-if>
+</section>
+</sc-if>
+
+</div>
+</sc-if>
